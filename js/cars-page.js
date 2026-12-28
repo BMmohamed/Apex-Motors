@@ -1,4 +1,5 @@
-{
+onData(() => {
+  if (!CARS.length) return void ($("results").innerHTML = `<div class="none"><p>ما في سيارات معروضة هلأ.</p><a href="index.html#request">قلّنا شو بتدوّر عليه</a></div>`);
   const form = $("filters"), box = $("box"), url = new URLSearchParams(location.search), PAGE = 12;
   const prices = CARS.map(c => c.price), LOW = Math.ceil(Math.min(...prices) / 1000) * 1000, HIGH = Math.ceil(Math.max(...prices) / 1000) * 1000;
   const GROUPS = ["state", "make", "year", "fuel", "gear"];
@@ -86,4 +87,4 @@
   box.addEventListener("click", e => { if (e.target === box && box.matches(":modal") && e.clientY < box.getBoundingClientRect().top) box.close(); });
   render();
   if (type) { const b = $("types").querySelector("[aria-pressed=true]"); $("types").scrollLeft += b.getBoundingClientRect().left - (innerWidth - b.offsetWidth) / 2; }
-}
+});

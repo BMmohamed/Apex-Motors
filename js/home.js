@@ -1,5 +1,5 @@
-{
-  $("all").textContent = `شوف كل السيارات (${CARS.length})`;
+onData(() => {
+  if (CARS.length) $("all").textContent = `شوف كل السيارات (${CARS.length})`;
 
   /* ---------- الأقسام ---------- */
   $("sections").innerHTML = SECTIONS.map((s, n) => {
@@ -21,8 +21,8 @@
   $("info").innerHTML = [
     ["العنوان", SHOWROOM.address && (SHOWROOM.mapUrl ? `<a href="${esc(SHOWROOM.mapUrl)}" target="_blank" rel="noopener">${esc(SHOWROOM.address)}</a>` : esc(SHOWROOM.address))],
     ["ساعات الدوام", esc(SHOWROOM.hours)],
-    ["واتساب", SHOWROOM.whatsapp && `<a href="${esc(wa("مرحبا، عندي سؤال عن سيارات المعرض."))}" target="_blank" rel="noopener"><bdi dir="ltr">+${esc(SHOWROOM.whatsapp)}</bdi></a>`],
+    ["واتساب", SHOWROOM.contacts.map(p => `${p.name ? esc(p.name) + ": " : ""}<a href="${esc(wa("مرحبا، عندي سؤال عن سيارات المعرض.", p.number))}" target="_blank" rel="noopener"><bdi dir="ltr">+${esc(p.number)}</bdi></a>`).join("<br>")],
     ...(SHOWROOM.phone ? [["تلفون", `<a href="tel:${esc(SHOWROOM.phone)}"><bdi dir="ltr">${esc(SHOWROOM.phone)}</bdi></a>`]] : []),
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v || later}</dd></div>`).join("");
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-}
+});

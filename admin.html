@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | أبيكس موتورس</title>
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <img src="assets/logo-on-dark.svg" alt="أبيكس موتورس" width="1044" height="358">
+    <a href="index.html" target="_blank">شوف الموقع</a>
+    <button type="button" id="out" hidden>اطلع</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="أقسام اللوحة" hidden>
+  <a href="#cars">السيارات</a><a href="#sections">الأقسام</a><a href="#showroom">المعرض</a>
+</nav>
+<main class="in" id="view"></main>
+<div id="toast" role="status"></div>
+<dialog id="ask"><p id="ask-text"></p><div><button type="button" id="ask-yes"></button><button type="button" id="ask-no" class="plain">لا، ارجع</button></div></dialog>
+
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/drawings.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
